@@ -1,0 +1,181 @@
+import 'package:drift/drift.dart';
+import 'database.dart';
+
+class ExerciseSeeds {
+  static List<ExercisesCompanion> get initialExercises => [
+    ..._chestExercises,
+    ..._backExercises,
+    ..._shoulderExercises,
+    ..._armExercises,
+    ..._legExercises,
+    ..._coreExercises,
+    ..._cardioExercises,
+  ];
+
+  static List<ExercisesCompanion> get _chestExercises => [
+    _create('Bench Press (Barbell)', 'Chest', 'Triceps, Shoulders', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Incline Bench Press (Barbell)', 'Chest', 'Triceps, Shoulders', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Decline Bench Press (Barbell)', 'Chest', 'Triceps, Shoulders', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Bench Press (Dumbbell)', 'Chest', 'Triceps, Shoulders', 'Dumbbells', 'Intermediate', 'Push', 'Compound'),
+    _create('Incline Bench Press (Dumbbell)', 'Chest', 'Triceps, Shoulders', 'Dumbbells', 'Intermediate', 'Push', 'Compound'),
+    _create('Chest Fly (Dumbbell)', 'Chest', 'Shoulders', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+    _create('Cable Fly', 'Chest', 'Shoulders', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Push Up', 'Chest', 'Triceps', 'Bodyweight', 'Beginner', 'Push', 'Compound'),
+    _create('Chest Dips', 'Chest', 'Triceps', 'Bodyweight', 'Intermediate', 'Push', 'Compound'),
+    _create('Pec Deck', 'Chest', 'Shoulders', 'Machine', 'Beginner', 'Push', 'Isolation'),
+    _create('Machine Chest Press', 'Chest', 'Triceps', 'Machine', 'Beginner', 'Push', 'Compound'),
+    _create('Floor Press (Dumbbell)', 'Chest', 'Triceps', 'Dumbbells', 'Intermediate', 'Push', 'Compound'),
+    _create('Low Cable Fly', 'Chest', 'Shoulders', 'Cable', 'Intermediate', 'Push', 'Isolation'),
+    _create('Landmine Press', 'Chest', 'Shoulders, Triceps', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Svend Press', 'Chest', 'Shoulders', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+    _create('Guillotine Press', 'Chest', 'Shoulders', 'Barbell', 'Advanced', 'Push', 'Compound'),
+    _create('Hex Press', 'Chest', 'Triceps', 'Dumbbells', 'Intermediate', 'Push', 'Isolation'),
+    _create('Resistance Band Chest Press', 'Chest', 'Triceps', 'Resistance Bands', 'Beginner', 'Push', 'Compound'),
+    _create('Weighted Push Up', 'Chest', 'Triceps', 'Bodyweight', 'Intermediate', 'Push', 'Compound'),
+    _create('Archer Push Up', 'Chest', 'Triceps', 'Bodyweight', 'Advanced', 'Push', 'Compound'),
+    _create('Diamond Push Up', 'Chest', 'Triceps', 'Bodyweight', 'Intermediate', 'Push', 'Compound'),
+    _create('Cable Crossover', 'Chest', 'Shoulders', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Incline Cable Fly', 'Chest', 'Shoulders', 'Cable', 'Intermediate', 'Push', 'Isolation'),
+  ];
+
+  static List<ExercisesCompanion> get _backExercises => [
+    _create('Pull Up', 'Back', 'Biceps', 'Bodyweight', 'Intermediate', 'Pull', 'Compound'),
+    _create('Chin Up', 'Back', 'Biceps', 'Bodyweight', 'Intermediate', 'Pull', 'Compound'),
+    _create('Lat Pulldown (Cable)', 'Back', 'Biceps', 'Cable', 'Beginner', 'Pull', 'Compound'),
+    _create('Bent Over Row (Barbell)', 'Back', 'Biceps', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Bent Over Row (Dumbbell)', 'Back', 'Biceps', 'Dumbbells', 'Intermediate', 'Pull', 'Compound'),
+    _create('Seated Cable Row', 'Back', 'Biceps', 'Cable', 'Beginner', 'Pull', 'Compound'),
+    _create('One Arm Row (Dumbbell)', 'Back', 'Biceps', 'Dumbbells', 'Beginner', 'Pull', 'Compound'),
+    _create('T-Bar Row', 'Back', 'Biceps', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Face Pull', 'Back', 'Shoulders', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Deadlift (Barbell)', 'Back', 'Hamstrings, Glutes', 'Barbell', 'Advanced', 'Pull', 'Compound'),
+    _create('Hyperextension', 'Back', 'Glutes', 'Bodyweight', 'Beginner', 'Static', 'Isolation'),
+    _create('Lat Pulldown (Close Grip)', 'Back', 'Biceps', 'Cable', 'Beginner', 'Pull', 'Compound'),
+    _create('Straight Arm Pulldown', 'Back', 'Triceps', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Inverted Row', 'Back', 'Biceps', 'Bodyweight', 'Beginner', 'Pull', 'Compound'),
+    _create('Meadows Row', 'Back', 'Biceps', 'Barbell', 'Advanced', 'Pull', 'Compound'),
+    _create('Pendlay Row', 'Back', 'Biceps', 'Barbell', 'Advanced', 'Pull', 'Compound'),
+    _create('Seal Row', 'Back', 'Biceps', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Single Arm Lat Pulldown', 'Back', 'Biceps', 'Cable', 'Intermediate', 'Pull', 'Compound'),
+    _create('Chest Supported Row (Machine)', 'Back', 'Biceps', 'Machine', 'Beginner', 'Pull', 'Compound'),
+    _create('Good Morning', 'Lower Back', 'Hamstrings', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Rack Pull', 'Back', 'Forearms', 'Barbell', 'Advanced', 'Pull', 'Compound'),
+  ];
+
+  static List<ExercisesCompanion> get _shoulderExercises => [
+    _create('Overhead Press (Barbell)', 'Shoulders', 'Triceps', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Overhead Press (Dumbbell)', 'Shoulders', 'Triceps', 'Dumbbells', 'Intermediate', 'Push', 'Compound'),
+    _create('Lateral Raise (Dumbbell)', 'Shoulders', 'Traps', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+    _create('Front Raise (Dumbbell)', 'Shoulders', 'Chest', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+    _create('Arnold Press', 'Shoulders', 'Triceps', 'Dumbbells', 'Intermediate', 'Push', 'Compound'),
+    _create('Upright Row (Barbell)', 'Shoulders', 'Traps', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Rear Delt Fly (Dumbbell)', 'Shoulders', 'Back', 'Dumbbells', 'Beginner', 'Pull', 'Isolation'),
+    _create('Push Press (Barbell)', 'Shoulders', 'Legs, Triceps', 'Barbell', 'Advanced', 'Push', 'Compound'),
+    _create('Machine Shoulder Press', 'Shoulders', 'Triceps', 'Machine', 'Beginner', 'Push', 'Compound'),
+    _create('Cable Lateral Raise', 'Shoulders', 'Traps', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Face Pull (Rope)', 'Shoulders', 'Back', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Dumbbell Shrug', 'Traps', 'None', 'Dumbbells', 'Beginner', 'Pull', 'Isolation'),
+    _create('Barbell Shrug', 'Traps', 'None', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Seated Side Lateral Raise', 'Shoulders', 'Traps', 'Dumbbells', 'Intermediate', 'Push', 'Isolation'),
+    _create('Single Arm Cable Lateral Raise', 'Shoulders', 'Traps', 'Cable', 'Intermediate', 'Push', 'Isolation'),
+    _create('Behind the Neck Press', 'Shoulders', 'Triceps', 'Barbell', 'Advanced', 'Push', 'Compound'),
+  ];
+
+  static List<ExercisesCompanion> get _armExercises => [
+    _create('Bicep Curl (Barbell)', 'Biceps', 'Forearms', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Bicep Curl (Dumbbell)', 'Biceps', 'Forearms', 'Dumbbells', 'Beginner', 'Pull', 'Isolation'),
+    _create('Hammer Curl (Dumbbell)', 'Biceps', 'Forearms', 'Dumbbells', 'Beginner', 'Pull', 'Isolation'),
+    _create('Preacher Curl (Barbell)', 'Biceps', 'Forearms', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Concentration Curl', 'Biceps', 'Forearms', 'Dumbbells', 'Beginner', 'Pull', 'Isolation'),
+    _create('EZ-Bar Curl', 'Biceps', 'Forearms', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Cable Curl (Straight Bar)', 'Biceps', 'Forearms', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Hammer Curl (Cable)', 'Biceps', 'Forearms', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Spider Curl', 'Biceps', 'Forearms', 'Barbell', 'Intermediate', 'Pull', 'Isolation'),
+    _create('Reverse Grip Barbell Curl', 'Forearms', 'Biceps', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Wrist Curl (Barbell)', 'Forearms', 'None', 'Barbell', 'Beginner', 'Pull', 'Isolation'),
+    _create('Tricep Pushdown (Cable)', 'Triceps', 'Chest', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Tricep Extension (Dumbbell)', 'Triceps', 'Shoulders', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+    _create('Skull Crusher (Barbell)', 'Triceps', 'Chest', 'Barbell', 'Intermediate', 'Push', 'Isolation'),
+    _create('Tricep Dips (Bench)', 'Triceps', 'Chest', 'Bodyweight', 'Beginner', 'Push', 'Compound'),
+    _create('Close Grip Bench Press', 'Triceps', 'Chest', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Overhead Cable Extension', 'Triceps', 'Shoulders', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Single Arm Pushdown', 'Triceps', 'None', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Kickback (Dumbbell)', 'Triceps', 'None', 'Dumbbells', 'Beginner', 'Push', 'Isolation'),
+  ];
+
+  static List<ExercisesCompanion> get _legExercises => [
+    _create('Squat (Barbell)', 'Quadriceps', 'Glutes, Back', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Leg Press', 'Quadriceps', 'Glutes', 'Machine', 'Beginner', 'Push', 'Compound'),
+    _create('Leg Extension', 'Quadriceps', 'None', 'Machine', 'Beginner', 'Push', 'Isolation'),
+    _create('Leg Curl (Seated)', 'Hamstrings', 'None', 'Machine', 'Beginner', 'Pull', 'Isolation'),
+    _create('Leg Curl (Lying)', 'Hamstrings', 'None', 'Machine', 'Beginner', 'Pull', 'Isolation'),
+    _create('Romanian Deadlift (Barbell)', 'Hamstrings', 'Glutes, Back', 'Barbell', 'Intermediate', 'Pull', 'Compound'),
+    _create('Lunges (Dumbbell)', 'Quadriceps', 'Glutes', 'Dumbbells', 'Beginner', 'Push', 'Compound'),
+    _create('Calf Raise (Standing)', 'Calves', 'None', 'Machine', 'Beginner', 'Push', 'Isolation'),
+    _create('Calf Raise (Seated)', 'Calves', 'None', 'Machine', 'Beginner', 'Push', 'Isolation'),
+    _create('Goblet Squat', 'Quadriceps', 'Glutes', 'Dumbbells', 'Beginner', 'Push', 'Compound'),
+    _create('Hack Squat', 'Quadriceps', 'Glutes', 'Machine', 'Intermediate', 'Push', 'Compound'),
+    _create('Bulgarian Split Squat', 'Quadriceps', 'Glutes', 'Dumbbells', 'Advanced', 'Push', 'Compound'),
+    _create('Hip Thrust (Barbell)', 'Glutes', 'Hamstrings', 'Barbell', 'Intermediate', 'Push', 'Compound'),
+    _create('Glute Kickback (Cable)', 'Glutes', 'None', 'Cable', 'Beginner', 'Push', 'Isolation'),
+    _create('Step Up (Dumbbell)', 'Quadriceps', 'Glutes', 'Dumbbells', 'Beginner', 'Push', 'Compound'),
+    _create('Abductor Machine', 'Abductors', 'None', 'Machine', 'Beginner', 'Push', 'Isolation'),
+    _create('Adductor Machine', 'Adductors', 'None', 'Machine', 'Beginner', 'Push', 'Isolation'),
+  ];
+
+  static List<ExercisesCompanion> get _coreExercises => [
+    _create('Plank', 'Abs', 'Back, Shoulders', 'Bodyweight', 'Beginner', 'Static', 'Isolation'),
+    _create('Crunch', 'Abs', 'None', 'Bodyweight', 'Beginner', 'Push', 'Isolation'),
+    _create('Leg Raise (Hanging)', 'Abs', 'Hip Flexors', 'Bodyweight', 'Intermediate', 'Pull', 'Isolation'),
+    _create('Russian Twist', 'Abs', 'Obliques', 'Bodyweight', 'Beginner', 'Static', 'Isolation'),
+    _create('Ab Wheel Rollout', 'Abs', 'Back', 'None', 'Advanced', 'Push', 'Compound'),
+    _create('Woodchopper (Cable)', 'Abs', 'Obliques', 'Cable', 'Beginner', 'Pull', 'Isolation'),
+    _create('Mountain Climbers', 'Abs', 'Shoulders', 'Bodyweight', 'Beginner', 'Push', 'Compound'),
+    _create('Leg Raise (Lying)', 'Abs', 'Hip Flexors', 'Bodyweight', 'Beginner', 'Pull', 'Isolation'),
+    _create('V-Up', 'Abs', 'None', 'Bodyweight', 'Intermediate', 'Push', 'Compound'),
+    _create('Bicycle Crunch', 'Abs', 'Obliques', 'Bodyweight', 'Beginner', 'Push', 'Isolation'),
+    _create('Windshield Wipers', 'Abs', 'Obliques', 'Bodyweight', 'Advanced', 'Static', 'Isolation'),
+    _create('Bird Dog', 'Core', 'Back', 'Bodyweight', 'Beginner', 'Static', 'Isolation'),
+    _create('Dead Bug', 'Core', 'None', 'Bodyweight', 'Beginner', 'Static', 'Isolation'),
+  ];
+
+  static List<ExercisesCompanion> get _cardioExercises => [
+    _create('Running', 'Full Body', 'Heart', 'None', 'Beginner', 'Static', 'Compound', type: 'Cardio'),
+    _create('Cycling', 'Legs', 'Heart', 'None', 'Beginner', 'Static', 'Compound', type: 'Cardio'),
+    _create('Swimming', 'Full Body', 'Heart', 'None', 'Intermediate', 'Static', 'Compound', type: 'Cardio'),
+    _create('Jump Rope', 'Full Body', 'Heart', 'None', 'Intermediate', 'Static', 'Compound', type: 'Cardio'),
+    _create('Stair Climber', 'Legs', 'Heart', 'Machine', 'Beginner', 'Push', 'Compound', type: 'Cardio'),
+    _create('Rowing Machine', 'Full Body', 'Back, Biceps', 'Machine', 'Beginner', 'Pull', 'Compound', type: 'Cardio'),
+    _create('Burpees', 'Full Body', 'Chest, Legs', 'Bodyweight', 'Advanced', 'Push', 'Compound', type: 'Cardio'),
+    _create('Elliptical', 'Full Body', 'None', 'Machine', 'Beginner', 'Push', 'Compound', type: 'Cardio'),
+    _create('Walking', 'Legs', 'None', 'None', 'Beginner', 'Static', 'Compound', type: 'Cardio'),
+    _create('HIIT Sprint', 'Full Body', 'Heart', 'None', 'Advanced', 'Static', 'Compound', type: 'Cardio'),
+  ];
+
+  static ExercisesCompanion _create(
+    String name, 
+    String primaryMuscle, 
+    String secondaryMuscles, 
+    String equipment, 
+    String difficulty, 
+    String forceType, 
+    String mechanics,
+    {String type = 'Strength'}
+  ) {
+    return ExercisesCompanion(
+      name: Value(name),
+      primaryMuscle: Value(primaryMuscle),
+      secondaryMuscles: Value(secondaryMuscles),
+      category: Value(primaryMuscle),
+      equipment: Value(equipment),
+      difficulty: Value(difficulty),
+      exerciseType: Value(type),
+      forceType: Value(forceType),
+      mechanics: Value(mechanics),
+      recommendedSets: Value(type == 'Cardio' ? 1 : 3),
+      recommendedReps: Value(type == 'Cardio' ? 30 : 12),
+      restTimeSec: Value(type == 'Cardio' ? 0 : 90),
+      instructions: Value('Step 1: Setup properly. \nStep 2: Execute with control. \nStep 3: Breathe correctly. \nStep 4: Maintain full range of motion.'),
+    );
+  }
+}

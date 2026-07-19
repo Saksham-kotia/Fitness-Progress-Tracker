@@ -1,0 +1,35 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Android
+android/local.properties
+android/app/key.properties
+*.jks
+*.keystore
+
+# iOS
+ios/Pods/
+ios/DerivedData/
+ios/Flutter/ephemeral/
+
+# Windows
+windows/flutter/ephemeral/
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
